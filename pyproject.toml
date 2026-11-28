@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queue-lab"
+version = "0.1.0"
+description = "Queueing theory analysis and simulation from the terminal — zero dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Ruizhao Zheng" },
+]
+keywords = ["queueing-theory", "simulation", "operations-research", "cli", "erlang-c"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+queue-lab = "queue_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zhengas2o3/queue-lab"
+
+[tool.setuptools.packages.find]
+include = ["queue_lab*"]

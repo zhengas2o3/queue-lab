@@ -1,0 +1,22 @@
+# Example queue-lab commands
+
+# Analytic M/M/1: lambda=2, mu=3
+queue-lab analyze --model mm1 --lambda 2 --mu 3
+
+# Analytic M/M/c (Erlang C): 3 servers, lambda=4, mu=2
+queue-lab analyze --model mmc --lambda 4 --mu 2 --servers 3
+
+# Analytic M/D/1 (deterministic service)
+queue-lab analyze --model md1 --lambda 2 --mu 3
+
+# Analytic M/G/1 with service-time variance 0.25
+queue-lab analyze --model mg1 --lambda 2 --mu 3 --service-var 0.25
+
+# Simulate an M/M/3 queue, reproducibly
+queue-lab simulate --model mmc --lambda 4 --mu 2 --servers 3 --horizon 5000 --seed 7
+
+# Analytic vs simulated, side by side
+queue-lab compare --model mm1 --lambda 2 --mu 3 --horizon 10000 --seed 42 --replications 3
+
+# Machine-readable JSON output
+queue-lab analyze --model mm1 --lambda 2 --mu 3 --json
